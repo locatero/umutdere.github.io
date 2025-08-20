@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify Artist Profillerim</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #1a1a1a 0%, #0b0b0b 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+    }
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+    }
+    header h1 i { color: #1DB954; }
+    header p {
+      color: #888;
+      margin-top: 0.6rem;
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      width: 90%;
+      max-width: 1150px;
+      margin-bottom: 3.5rem;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: #1a1a1a;
+      height: 360px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    
+    .card-content {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.4s ease;
+    }
+    
+    .card:hover .card-content {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: transform 0.6s ease;
+      border-radius: 1rem;
+    }
+    .card:hover img {
+      transform: scale(1.1);
+      border-radius: 1rem;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 20%, rgba(0,0,0,0.2) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      transition: background 0.4s ease;
+    }
+    .overlay h2 {
+      font-size: 1.4rem;
+      margin-bottom: -1rem;
+      font-weight: 600;
+    }
+    .overlay a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #fff;
+      background: #1DB954;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(29,185,84,0.3);
+    }
+    .overlay a:hover {
+      background: #18a04b;
+      box-shadow: 0 6px 25px rgba(29,185,84,0.5);
+      transform: translateY(-2px);
+    }
+    .overlay .buttons {
+      display: flex;
+      gap: 0.5rem; /* Butonlar arasında boşluk */
+      margin-top: 1rem;
+    }
+    
+    .overlay .buttons a {
+      flex: 1; /* Eşit genişlik */
+      display: inline-flex;
+      justify-content: center; /* İçerikleri ortala */
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      padding: 0.6rem 0; /* Yatay padding kaldırdık, tam genişlik için */
+      border-radius: 0.5rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    
+    .overlay .buttons a.spotify {
+      background: #1DB954;
+      color: #fff;
+    }
+    .overlay .buttons a.spotify:hover {
+      background: #18a04b;
+      box-shadow: 0 6px 20px rgba(29,185,84,0.5);
+      transform: translateY(-2px);
+    }
+    
+    .overlay .buttons a.instagram {
+      background: #E1306C;
+      color: #fff;
+    }
+    .overlay .buttons a.instagram:hover {
+      background: #c1275b;
+      box-shadow: 0 6px 20px rgba(225,48,108,0.5);
+      transform: translateY(-2px);
+    }
+    
+    .overlay .buttons a.tiktok {
+      background: #010101;
+      color: #fff;
+    }
+    .overlay .buttons a.tiktok:hover {
+      background: #333;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      padding: 1.5rem;
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+      border-top: 1px solid #222;
+      width: 100%;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fa-brands fa-spotify"></i> Spotify Artist Profillerim</h1>
+    <p>Sanatçı profillerime buradan ulaşabilirsiniz</p>
+  </header>
+
+  <div class="grid">
+  <!-- Kart 1 -->
+  <div class="card">
+    <img src="pp.png" alt="Artist">
+    <div class="overlay">
+      <h2>Umut Dere</h2>
+      <div class="buttons">
+        <a href="https://open.spotify.com/artist/6hRVBMtDlUi8uTI29rtAsW" target="_blank" class="spotify">
+          <i class="fa-brands fa-spotify"></i> Spotify
+        </a>
+        <a href="https://instagram.com/umutdere" target="_blank" class="instagram">
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+        <a href="https://www.tiktok.com/@umutdere" target="_blank" class="tiktok">
+          <i class="fa-brands fa-tiktok"></i> TikTok
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kart 2 -->
+  <div class="card">
+    <img src="pp.png" alt="Artist">
+    <div class="overlay">
+      <h2>Umut Dere</h2>
+      <div class="buttons">
+        <a href="https://open.spotify.com/artist/6hRVBMtDlUi8uTI29rtAsW" target="_blank" class="spotify">
+          <i class="fa-brands fa-spotify"></i> Spotify
+        </a>
+        <a href="https://instagram.com/umutdere" target="_blank" class="instagram">
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+        <a href="https://www.tiktok.com/@umutdere" target="_blank" class="tiktok">
+          <i class="fa-brands fa-tiktok"></i> TikTok
+        </a>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Tüm Hakları Saklıdır
+  </footer>
+</body>
+</html>
